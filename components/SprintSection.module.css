@@ -1,0 +1,48 @@
+.section {
+  background: linear-gradient(135deg, var(--pipe-blue) 0%, #004d86 100%);
+  color: white;
+  padding: 80px 0;
+}
+
+.section h2 {
+  color: white;
+}
+
+.section p {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.badge {
+  display: inline-block;
+  background: var(--signal-yellow);
+  color: var(--asphalt-black);
+  padding: 8px 20px;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 1px;
+  margin-bottom: 24px;
+}
+
+.highlight {
+  background: rgba(255, 255, 255, 0.15);
+  padding: 24px;
+  margin: 24px 0;
+  border-left: 4px solid var(--signal-yellow);
+}
+
+.highlight p {
+  color: white;
+  font-weight: 600;
+  margin: 0;
+}
+
+.white {
+  color: white;
+}
+
+.vision {
+  font-style: italic;
+  font-size: 22px;
+  color: var(--signal-yellow) !important;
+  margin-top: 32px;
+}

@@ -1,0 +1,41 @@
+.section {
+  background: var(--concrete-white);
+  padding: 80px 0;
+}
+
+.cards {
+  display: grid;
+  gap: 24px;
+  margin: 40px 0;
+}
+
+.card {
+  background: white;
+  padding: 32px;
+  border: 2px solid var(--light-grey);
+}
+
+.card h3 {
+  color: var(--pipe-blue);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.card h3::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  background: var(--signal-yellow);
+}
+
+.card p {
+  margin-bottom: 0;
+}
+
+.note {
+  background: var(--signal-yellow);
+  padding: 20px 24px;
+  font-weight: 600;
+  color: var(--asphalt-black);
+}

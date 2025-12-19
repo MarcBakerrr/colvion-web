@@ -1,0 +1,39 @@
+.footer {
+  background: var(--asphalt-black);
+  color: #666;
+  padding: 40px 0;
+  text-align: center;
+  font-size: 14px;
+}
+
+.logo {
+  font-family: var(--font-heading);
+  font-weight: 900;
+  font-size: 28px;
+  color: white;
+  letter-spacing: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  text-decoration: none;
+}
+
+.logoIcon {
+  width: 32px;
+  height: 32px;
+  background: var(--signal-yellow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+.tagline {
+  margin-bottom: 16px;
+}
+
+.copyright {
+  margin-bottom: 0;
+}

@@ -1,0 +1,17 @@
+.section {
+  background: white;
+  padding: 60px 0;
+}
+
+.item {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--light-grey);
+}
+
+.item p {
+  margin-bottom: 0;
+}
+
+.item strong {
+  color: var(--pipe-blue);
+}

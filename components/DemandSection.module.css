@@ -1,0 +1,14 @@
+.section {
+  padding: 80px 0;
+}
+
+.highlight {
+  color: var(--signal-yellow);
+}
+
+.conclusion {
+  color: var(--signal-yellow);
+  font-weight: 600;
+  font-size: 20px;
+  margin-top: 32px;
+}

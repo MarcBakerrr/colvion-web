@@ -1,0 +1,20 @@
+.section {
+  background: var(--signal-yellow);
+  text-align: center;
+  padding: 80px 0;
+}
+
+.section h2 {
+  color: var(--asphalt-black);
+}
+
+.section p {
+  color: var(--asphalt-black);
+  font-size: 20px;
+  max-width: 600px;
+  margin: 0 auto 16px;
+}
+
+.bold {
+  font-weight: 700;
+}

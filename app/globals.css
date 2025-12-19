@@ -1,0 +1,407 @@
+/* ============================================
+   COLVION - ESTILOS GLOBALES
+   Brand: Industrial Funcional
+   ============================================ */
+
+/* ============================================
+   CSS VARIABLES - BRAND TOKENS
+   ============================================ */
+:root {
+  /* Colores de marca */
+  --signal-yellow: #FFD100;
+  --steel-grey: #3D4852;
+  --concrete-white: #F5F5F5;
+  --asphalt-black: #1A1A1A;
+  --hazard-orange: #FF6B00;
+  --pipe-blue: #0066B3;
+  
+  /* Colores auxiliares */
+  --light-grey: #E8E8E8;
+  --medium-grey: #6B7280;
+  --text-muted: #B0B0B0;
+  
+  /* Tipografías */
+  --font-body: var(--font-barlow), system-ui, sans-serif;
+  --font-heading: var(--font-barlow-condensed), var(--font-barlow), system-ui, sans-serif;
+  
+  /* Espaciado */
+  --section-padding: 80px;
+  --container-max: 900px;
+  --container-padding: 24px;
+  
+  /* Transiciones */
+  --transition-fast: 0.2s ease;
+  --transition-normal: 0.3s ease;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --section-padding: 60px;
+    --container-padding: 20px;
+  }
+}
+
+/* ============================================
+   RESET & BASE
+   ============================================ */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--concrete-white);
+  color: var(--steel-grey);
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+/* Textura industrial sutil */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  opacity: 0.03;
+  pointer-events: none;
+  z-index: 1000;
+}
+
+/* ============================================
+   TIPOGRAFÍA
+   ============================================ */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: clamp(36px, 6vw, 56px);
+}
+
+h2 {
+  font-size: clamp(28px, 4vw, 40px);
+  color: var(--asphalt-black);
+  margin-bottom: 24px;
+}
+
+h3 {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--steel-grey);
+  margin-bottom: 16px;
+}
+
+p {
+  margin-bottom: 20px;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ============================================
+   LAYOUT
+   ============================================ */
+.container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--container-padding);
+}
+
+section {
+  padding: var(--section-padding) 0;
+}
+
+.section-dark {
+  background: var(--asphalt-black);
+  color: white;
+}
+
+.section-dark h2 {
+  color: white;
+}
+
+.section-dark p {
+  color: var(--text-muted);
+}
+
+/* ============================================
+   COMPONENTES COMUNES
+   ============================================ */
+
+/* Badge */
+.badge {
+  display: inline-block;
+  padding: 8px 16px;
+  font-weight: 700;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 24px;
+}
+
+.badge-yellow {
+  background: var(--signal-yellow);
+  color: var(--asphalt-black);
+}
+
+.badge-blue {
+  background: var(--pipe-blue);
+  color: white;
+}
+
+/* CTA Primary */
+.cta-primary {
+  display: inline-block;
+  background: var(--hazard-orange);
+  color: white;
+  padding: 20px 40px;
+  font-weight: 700;
+  font-size: 18px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border: 3px solid var(--hazard-orange);
+  transition: all var(--transition-normal);
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  font-family: var(--font-body);
+  text-decoration: none;
+}
+
+.cta-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: left 0.5s;
+}
+
+.cta-primary:hover::before {
+  left: 100%;
+}
+
+.cta-primary:hover {
+  background: #e55a00;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(255, 107, 0, 0.4);
+}
+
+/* Section Divider */
+.section-divider {
+  height: 8px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--signal-yellow),
+    var(--signal-yellow) 20px,
+    var(--asphalt-black) 20px,
+    var(--asphalt-black) 40px
+  );
+}
+
+/* Quote Block */
+.quote-block {
+  text-align: center;
+  padding: 60px 40px;
+  background: var(--signal-yellow);
+  color: var(--asphalt-black);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: clamp(24px, 4vw, 36px);
+  margin: 40px 0;
+  position: relative;
+}
+
+.quote-block::before,
+.quote-block::after {
+  content: '';
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  border: 4px solid var(--asphalt-black);
+}
+
+.quote-block::before {
+  top: 20px;
+  left: 20px;
+  border-right: none;
+  border-bottom: none;
+}
+
+.quote-block::after {
+  bottom: 20px;
+  right: 20px;
+  border-left: none;
+  border-top: none;
+}
+
+/* Tagline Box */
+.tagline-box {
+  background: var(--asphalt-black);
+  color: white;
+  padding: 24px 32px;
+  font-weight: 600;
+  font-size: 18px;
+  margin-top: 32px;
+}
+
+.tagline-box-inverted {
+  background: var(--signal-yellow);
+  color: var(--asphalt-black);
+}
+
+/* Stat Highlight */
+.stat-highlight {
+  display: inline-block;
+  background: var(--signal-yellow);
+  color: var(--asphalt-black);
+  padding: 4px 12px;
+  font-weight: 700;
+  font-size: 20px;
+}
+
+/* Highlight Text */
+.highlight-text {
+  background: linear-gradient(180deg, transparent 60%, rgba(255, 209, 0, 0.3) 60%);
+  padding: 0 4px;
+}
+
+/* ============================================
+   CARDS
+   ============================================ */
+.card {
+  background: white;
+  border: 2px solid var(--light-grey);
+  padding: 32px;
+  position: relative;
+  transition: all var(--transition-normal);
+}
+
+.card-accent-left::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: var(--steel-grey);
+  transition: background var(--transition-normal);
+}
+
+.card-accent-left:hover::before {
+  background: var(--signal-yellow);
+}
+
+/* ============================================
+   LISTS
+   ============================================ */
+.check-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.check-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.check-icon {
+  width: 24px;
+  height: 24px;
+  background: var(--signal-yellow);
+  color: var(--asphalt-black);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.symptom-list {
+  margin: 32px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.symptom-list li {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--light-grey);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-weight: 500;
+}
+
+.symptom-list li::before {
+  content: '—';
+  color: var(--pipe-blue);
+  font-weight: 700;
+}
+
+/* ============================================
+   ANIMACIONES
+   ============================================ */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.8s ease-out;
+  animation-fill-mode: both;
+}
+
+.delay-100 { animation-delay: 0.1s; }
+.delay-200 { animation-delay: 0.2s; }
+.delay-300 { animation-delay: 0.3s; }
+.delay-400 { animation-delay: 0.4s; }
+.delay-500 { animation-delay: 0.5s; }
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 768px) {
+  .quote-block {
+    padding: 40px 24px;
+  }
+
+  .quote-block::before,
+  .quote-block::after {
+    width: 40px;
+    height: 40px;
+  }
+
+  .cta-primary {
+    padding: 16px 32px;
+    font-size: 16px;
+    width: 100%;
+    text-align: center;
+  }
+}
